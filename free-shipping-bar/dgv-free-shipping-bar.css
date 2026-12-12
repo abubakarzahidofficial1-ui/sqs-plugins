@@ -1,0 +1,46 @@
+/* Free Shipping Progress Bar v1.0.0 | Digiverse Plugins */
+.dgv-fsb {
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--dgv-fsb-text, inherit);
+  line-height: 1.4;
+}
+.dgv-fsb__msg { font-size: 0.95em; margin-bottom: 8px; }
+.dgv-fsb__track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--dgv-fsb-track, rgba(0,0,0,.08));
+  overflow: hidden;
+}
+.dgv-fsb__fill {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--dgv-fsb-bar, #1f7a4d);
+  transition: width .45s ease;
+}
+
+/* Cart page */
+.dgv-fsb--cart { margin: 0 0 20px; padding: 14px 16px; border: 1px solid rgba(0,0,0,.08); border-radius: 8px; }
+.dgv-fsb--cart.dgv-fsb--done .dgv-fsb__msg { font-weight: 600; }
+
+/* Sitewide strip */
+.dgv-fsb--sitewide {
+  position: fixed; left: 0; right: 0; z-index: 9999;
+  padding: 8px 16px 10px;
+  text-align: center;
+  background: var(--dgv-fsb-sw-bg, #111);
+  color: var(--dgv-fsb-sw-text, #fff);
+}
+.dgv-fsb--sitewide .dgv-fsb__msg { font-size: 13px; margin-bottom: 6px; }
+.dgv-fsb--sitewide .dgv-fsb__track { height: 4px; max-width: 420px; margin: 0 auto; background: rgba(255,255,255,.25); }
+.dgv-fsb--top { top: 0; }
+.dgv-fsb--bottom { bottom: 0; }
+.dgv-fsb--sitewide.dgv-fsb--empty .dgv-fsb__track { display: none; }
+.dgv-fsb--sitewide.dgv-fsb--empty .dgv-fsb__msg { margin-bottom: 0; }
+
+/* Make room so the strip does not cover the Squarespace header */
+html.dgv-fsb-has-top body { padding-top: var(--dgv-fsb-h, 44px); }
+html.dgv-fsb-has-bottom body { padding-bottom: var(--dgv-fsb-h, 44px); }
+
+@media (prefers-reduced-motion: reduce) { .dgv-fsb__fill { transition: none; } }
